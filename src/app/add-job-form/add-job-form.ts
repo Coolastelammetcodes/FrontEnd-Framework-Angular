@@ -13,23 +13,28 @@ export interface Job {
 @Component({
   imports: [FormsModule],
   selector: 'app-add-job-form',
-  styleUrl: './add-job-form.css',
   templateUrl: './add-job-form.html',
 })
-export class AddJobForm {
-  status: jobStatus = "Applied";  
 
-  
+export class AddJobForm {
+  company = "";
+  role = "";
+  date = "";
+  status: jobStatus = "Applied";  
 
   addJob(){
     const newJob: Job = { 
-      company: "ICA City",
-      role: "Cashier",
-      date: new Date(2026, 5, 12),
+      company: this.company,
+      role: this.role,
+      date: new Date(this.date),
       status: this.status  
     }
     
     console.log(newJob);
+
+    this.company = "";
+    this.role = "";
+    this.date = "";
+    this.status = "Applied"
   }
-    
 }

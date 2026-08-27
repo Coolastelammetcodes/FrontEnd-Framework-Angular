@@ -2,20 +2,20 @@
 
 <form (ngSubmit)="addJob()" class="grid gap-2 m-2">
     <label for="company" class="font-bold">Name of the company</label>
-    <input type="text" name="company" id="company" placeholder="Microsoft" class="border-gray-600 bg-zinc-200 p-2">
+    <input [(ngModel)]="company" type="text" name="company" id="company" placeholder="Microsoft, Target etc" class="border-gray-600 bg-zinc-200 p-2 rounded-md">
 
     <label for="role" class="font-bold">Role</label>
-    <input type="text" name="role" id="role" placeholder="Fullstack developer" class="border-gray-600 bg-zinc-200 p-2">
+    <input [(ngModel)]="role" type="text" name="role" id="role" placeholder="Fullstack developer, Cashier etc" class="border-gray-600 bg-zinc-200 p-2 rounded-md">
 
     <label for="date" class="font-bold">Date</label>
-    <input type="date" name="date" id="date" class="border-gray-600 bg-zinc-200 p-2">
+    <input [(ngModel)]="date" type="date" name="date" id="date" class="border-gray-600 bg-zinc-200 p-2 rounded-md">
 
     <label for="status" class="font-bold">Status</label>
-    <select [(ngModel)]="status" name="status" id="status" class="border-gray-600 bg-zinc-200 p-2">
+    <select [(ngModel)]="status" name="status" id="status" class="border-gray-600 bg-zinc-200 p-2 rounded-md">
         <option value="Applied">Applied</option>
         <option value="Offered a job">Offered a job</option>
         <option value="Rejected">Rejected</option>
         <option value="Interview">Interview</option>
     </select>
-    <button type="submit">Add job</button>
+    <button type="submit" class="border border-stone-800 w-1/5 bg-green-900 text-white hover:bg-green-700 rounded-md">Add job</button>
 </form>
