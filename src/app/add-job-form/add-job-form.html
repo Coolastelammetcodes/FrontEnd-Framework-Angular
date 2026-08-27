@@ -1,0 +1,21 @@
+<h2 class="flex justify-center text-2xl m-2">Add new applied job</h2>
+
+<form (ngSubmit)="addJob()" class="grid gap-2 m-2">
+    <label for="company" class="font-bold">Name of the company</label>
+    <input type="text" name="company" id="company" placeholder="Microsoft" class="border-gray-600 bg-zinc-200 p-2">
+
+    <label for="role" class="font-bold">Role</label>
+    <input type="text" name="role" id="role" placeholder="Fullstack developer" class="border-gray-600 bg-zinc-200 p-2">
+
+    <label for="date" class="font-bold">Date</label>
+    <input type="date" name="date" id="date" class="border-gray-600 bg-zinc-200 p-2">
+
+    <label for="status" class="font-bold">Status</label>
+    <select [(ngModel)]="status" name="status" id="status" class="border-gray-600 bg-zinc-200 p-2">
+        <option value="Applied">Applied</option>
+        <option value="Offered a job">Offered a job</option>
+        <option value="Rejected">Rejected</option>
+        <option value="Interview">Interview</option>
+    </select>
+    <button type="submit">Add job</button>
+</form>
