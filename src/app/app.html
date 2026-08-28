@@ -6,6 +6,8 @@
   <title>Document</title>
 </head>
 <body>
-  <app-add-job-form></app-add-job-form>
+  <app-add-job-form (appliedJob)="addJob($event)"></app-add-job-form>
+
+  <app-job-list [jobs]="jobs"></app-job-list> 
 </body>
 </html>

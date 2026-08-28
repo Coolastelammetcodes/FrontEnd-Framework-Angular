@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { AddJobForm } from './add-job-form/add-job-form';
+import { AddJobForm, Job } from './add-job-form/add-job-form';
+import { JobList } from './job-list/job-list';
 
 @Component({
   imports: 
   [
-    RouterOutlet,
-    AddJobForm
+    AddJobForm,
+    JobList,
   ],
   selector: 'app-root',
   styleUrl: './app.css',
@@ -14,5 +14,16 @@ import { AddJobForm } from './add-job-form/add-job-form';
 })
 export class App {
   protected readonly title = signal('vite-project');
+
+  jobs: Job[] = [];
+
+  addJob(job: Job){
+    console.log(`Jobs recieved by App: ${{job}}`);
+
+    this.jobs = [...this.jobs, job];
+    // this.jobs.push(job);
+
+    console.log("Jobs", this.jobs);
+  }
 }
 

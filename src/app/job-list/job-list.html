@@ -1,1 +1,5 @@
-<p>job-list works!</p>
+<p class="text-lg font-semibold p-2">Number of applied jobs: {{ jobs.length }}</p>
+
+@for (job of jobs; track $index) {
+  <app-job-card [job]="job"></app-job-card>
+}

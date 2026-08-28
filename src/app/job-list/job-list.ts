@@ -1,14 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, Input, input } from '@angular/core';
 import { Job } from '../add-job-form/add-job-form';
+import { JobCard } from '../job-card/job-card';
 
 @Component({
-  imports: [],
+  imports: [JobCard],
   selector: 'app-job-list',
-  styleUrl: './job-list.css',
   templateUrl: './job-list.html',
 })
 export class JobList {
-  jobs: Job[] = [];
+  @Input() jobs: Job[] = [];
 }
 
 
