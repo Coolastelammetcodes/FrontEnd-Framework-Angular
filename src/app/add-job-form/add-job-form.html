@@ -1,11 +1,11 @@
 <h2 class="flex justify-center text-2xl m-2">Add new applied job</h2>
 
-<form (ngSubmit)="addJob()" class="grid gap-2 m-2">
+<form #jobForm="ngForm" (ngSubmit)="addJob()" class="grid gap-2 m-2">
     <label for="company" class="font-bold">Name of the company</label>
-    <input [(ngModel)]="company" type="text" name="company" id="company" placeholder="Microsoft, Target etc" class="border-gray-600 bg-zinc-200 p-2 rounded-md">
+    <input [(ngModel)]="company" type="text" required name="company" id="company" placeholder="Microsoft, Target etc" class="border-gray-600 bg-zinc-200 p-2 rounded-md">
 
     <label for="role" class="font-bold">Role</label>
-    <input [(ngModel)]="role" type="text" name="role" id="role" placeholder="Fullstack developer, Cashier etc" class="border-gray-600 bg-zinc-200 p-2 rounded-md">
+    <input [(ngModel)]="role" type="text" required name="role" id="role" placeholder="Fullstack developer, Cashier etc" class="border-gray-600 bg-zinc-200 p-2 rounded-md">
 
     <label for="date" class="font-bold">Date</label>
     <input [(ngModel)]="date" type="date" name="date" id="date" class="border-gray-600 bg-zinc-200 p-2 rounded-md">
@@ -17,5 +17,5 @@
         <option value="Rejected">Rejected</option>
         <option value="Interview">Interview</option>
     </select>
-    <button type="submit" class="border border-stone-800 w-1/5 bg-green-900 text-white hover:bg-green-700 rounded-md">Add job</button>
+    <button [disabled] = "jobForm.invalid" type="submit" class="border border-stone-800 w-1/5 bg-green-900 text-white hover:bg-green-700 rounded-md">Add job</button>
 </form>
