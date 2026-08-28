@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 export type jobStatus = | "Applied" | "Offered a job" | "Rejected" | "Interview" ;
@@ -6,7 +6,7 @@ export type jobStatus = | "Applied" | "Offered a job" | "Rejected" | "Interview"
 export interface Job {
   company: string;
   role: string;
-  date: Date;
+  date: string;
   status: jobStatus;
 }
 
@@ -17,20 +17,22 @@ export interface Job {
 })
 
 export class AddJobForm {
+  @Output() appliedJob = new EventEmitter<Job>();
+
   company = "";
   role = "";
-  date = "";
+  date = new Date().toLocaleDateString('sv-SE');
   status: jobStatus = "Applied";  
 
   addJob(){
     const newJob: Job = { 
       company: this.company,
       role: this.role,
-      date: new Date(this.date),
+      date: this.date,
       status: this.status  
     }
     
-    console.log(newJob);
+    this.appliedJob.emit(newJob);
 
     this.company = "";
     this.role = "";
